@@ -3,7 +3,7 @@ import org.openqa.selenium.By;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class FirstTest extends  BaseTest {
+public class FirstTest extends BaseTest {
 
     @Test
     public void zipCode4Digits() throws InterruptedException {
@@ -21,8 +21,6 @@ public class FirstTest extends  BaseTest {
         assertTrue(errorIsVisible);
         // проверка текста сообщения
         assertEquals(errorText, "Epic sadface: Sorry, this user has been locked out.");
-
-
     }
 
     @Test
@@ -36,7 +34,6 @@ public class FirstTest extends  BaseTest {
         String currentUrl = driver.getCurrentUrl();
         // строгое соответствие
         assertEquals(currentUrl, "https://www.saucedemo.com/inventory.html");
-
         assertTrue(currentUrl.contains("inventory.html"));
 
         // видно
@@ -46,6 +43,5 @@ public class FirstTest extends  BaseTest {
         assertTrue(pageTitleIsVisible);
         // проверка текста сообщения
         assertEquals(errorText, "Products");
-
     }
 }
