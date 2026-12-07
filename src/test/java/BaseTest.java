@@ -1,6 +1,8 @@
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 
@@ -11,13 +13,21 @@ public class BaseTest {
 
     @BeforeEach
     public void setUp() {
-        EdgeOptions options = new EdgeOptions();
+        ChromeOptions options = new ChromeOptions();
         options.addArguments("start-maximized");
-        //    options.addArguments("headless");
+        options.addArguments("headless");
 
-        driver = new EdgeDriver(options);
+        driver = new ChromeDriver(options);
         driver.get("https://www.saucedemo.com");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
+
+        // EdgeOptions options = new EdgeOptions();
+        // options.addArguments("start-maximized");
+        //    options.addArguments("headless");
+
+//        driver = new EdgeDriver(options);
+//        driver.get("https://www.saucedemo.com");
+//        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(4));
     }
 
     @AfterEach

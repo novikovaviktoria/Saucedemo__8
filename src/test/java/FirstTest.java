@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FirstTest extends BaseTest {
 
     @Test
-    public void zipCode4Digits() throws InterruptedException {
+    public void loginUserLogin() throws InterruptedException {
 
         driver.findElement(By.id("user-name")).sendKeys("locked_out_user");
         driver.findElement(By.xpath("//*[@id='password']")).sendKeys("secret_sauce");
@@ -43,5 +43,47 @@ public class FirstTest extends BaseTest {
         assertTrue(pageTitleIsVisible);
         // проверка текста сообщения
         assertEquals(errorText, "Products");
+    }
+
+    @Test
+    public void noLogin() throws InterruptedException {
+        driver.findElement(By.id("user-name")).sendKeys("");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("input[value='Login']")).click();
+        Thread.sleep(2000);
+        boolean errorIsVisible = driver.findElement(By.xpath("//*[@data-test='error']")).isDisplayed();
+        String errorText = driver.findElement(By.xpath("//*[@data-test='error']")).getText();
+
+        assertTrue(errorIsVisible);
+        assertEquals(errorText, "Epic sadface: Username is required");
+    }
+
+    @Test
+    public void noPasswordLogin() throws InterruptedException {
+        driver.findElement(By.id("user-name")).sendKeys("performance_glitch_user");
+        driver.findElement(By.id("password")).sendKeys("");
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("input[value='Login']")).click();
+        Thread.sleep(2000);
+        boolean errorIsVisible = driver.findElement(By.xpath("//*[@data-test='error']")).isDisplayed();
+        String errorText = driver.findElement(By.xpath("//*[@data-test='error']")).getText();
+
+        assertTrue(errorIsVisible);
+        assertEquals(errorText, "Epic sadface: Password is required");
+    }
+
+    @Test
+    public void invalidUser() throws InterruptedException {
+        driver.findElement(By.id("user-name")).sendKeys("Standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        Thread.sleep(2000);
+        driver.findElement(By.cssSelector("input[value='Login']")).click();
+        Thread.sleep(2000);
+        boolean errorIsVisible = driver.findElement(By.xpath("//*[@data-test='error']")).isDisplayed();
+        String errorText = driver.findElement(By.xpath("//*[@data-test='error']")).getText();
+
+        assertTrue(errorIsVisible);
+        assertEquals(errorText, "Epic sadface: Username and password do not match any user in this service");
     }
 }
