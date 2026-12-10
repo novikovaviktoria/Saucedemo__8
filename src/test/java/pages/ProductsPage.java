@@ -24,4 +24,3 @@ public class ProductsPage {
         return driver.getCurrentUrl();
     }
 }
-
