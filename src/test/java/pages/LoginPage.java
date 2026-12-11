@@ -32,5 +32,4 @@ public class LoginPage {
     public String getErrorMsgText() {
         return driver.findElement(errorText).getText();
     }
-
 }

@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LoginTest extends BaseTest {
 
     @Test
-    public void loginUserLogin() throws InterruptedException {
+    public void loginUserLogin() {
         loginPage.open();
         loginPage.login("locked_out_user", "secret_sauce");
         assertTrue(loginPage.errorMsgVisible());
@@ -27,7 +27,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    public void noLogin() throws InterruptedException {
+    public void noLogin() {
 
         loginPage.open();
         loginPage.login("", "secret_sauce");
@@ -36,7 +36,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    public void noPasswordLogin() throws InterruptedException {
+    public void noPasswordLogin() {
         loginPage.open();
         loginPage.login("performance_glitch_user", "");
         assertTrue(loginPage.errorMsgVisible());
@@ -44,7 +44,7 @@ public class LoginTest extends BaseTest {
     }
 
     @Test
-    public void invalidUser() throws InterruptedException {
+    public void invalidUser() {
         loginPage.open();
         loginPage.login("Standard_user", "secret_sauce");
         assertTrue(loginPage.errorMsgVisible());
