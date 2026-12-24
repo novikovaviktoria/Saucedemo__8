@@ -1,6 +1,7 @@
 package tests;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -33,14 +34,5 @@ public class LoginTest extends BaseTest {
 
         assertTrue(productsPage.pageTitleVisible());
         assertEquals(productsPage.getTitleText(), "Products");
-    }
-
-    @Test
-    @DisplayName("Добавление одного товара в корзину")
-    public void SuccessfullyAddToCart() {
-        loginPage.authorizateUser("standard_user", "secret_sauce");
-        productsPage.addToCart();
-        assertTrue(productsPage.badgeIsVisible());
-        assertEquals(productsPage.getBadgeInCart(), "1");
     }
 }
