@@ -18,7 +18,7 @@ public class CartTest extends BaseTest {
     @BeforeEach
     public void addProductsAndClickCart() {
         loginPage.authorizeUser();
-        productsPage.addMultipleToCart(goodsList);
+        productsPage.addSeveralProductsToCart(goodsList);
         productsPage.clickCartIcon();
     }
 

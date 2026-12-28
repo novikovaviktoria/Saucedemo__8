@@ -35,7 +35,7 @@ public class ProductsPage extends BasePage {
         driver.findElement(addToCartButton).click();
     }
 
-    public void addMultipleToCart(List<String> productList) {
+    public void addSeveralProductsToCart(List<String> productList) {
         for (String product : productList) {
             addProductToCart(product);
         }
@@ -54,7 +54,6 @@ public class ProductsPage extends BasePage {
     }
 
     public void clickCartIcon() {
-      //  driver.findElement(badge).click();
         driver.findElement(cartIcon).click();
     }
 }

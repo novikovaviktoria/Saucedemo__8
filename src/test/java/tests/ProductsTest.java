@@ -33,8 +33,8 @@ public class ProductsTest extends BaseTest {
     @Test
     @DisplayName("Добавление нескольких товаров в корзину")
     @Tag("Positive")
-    public void AddMultipleGoodsToCart() {
-        productsPage.addMultipleToCart(goodsList);
+    public void addSeveralProductsToCart() {
+        productsPage.addSeveralProductsToCart(goodsList);
         assertTrue(productsPage.cartCounterIsVisible());
         assertEquals(String.valueOf(goodsList.size()), productsPage.getCartCounterValue());
         productsPage.clickCartIcon();
