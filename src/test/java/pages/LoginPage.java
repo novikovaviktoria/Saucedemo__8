@@ -9,6 +9,9 @@ public class LoginPage extends BasePage {
     private final By submitBtn = By.cssSelector("input[value='Login']");
     private final By error = By.cssSelector(DATA_TEST_PATTERN.formatted("error-button"));
     private final By errorText = By.tagName("h3");
+    private final By addCart = By.name("add-to-cart-sauce-labs-backpack");
+    private final By basket = By.cssSelector(".shopping_cart_link");
+    private final By numberOfProducts = By.cssSelector(".cart_quantity");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -32,8 +35,8 @@ public class LoginPage extends BasePage {
         return driver.findElement(errorText).getText();
     }
 
-    public void authorizateUser(String username, String password) {
+    public void authorizeUser() {
         open();
-        login(username, password);
+        login("standard_user", "secret_sauce");
     }
 }
